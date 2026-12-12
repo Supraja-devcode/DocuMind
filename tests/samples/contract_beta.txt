@@ -1,0 +1,13 @@
+Service Agreement CONTRACT-2026-014
+Between Acme Supplies Ltd and Beta Retail Group
+Effective date: January 1, 2026
+Renewal date: January 1, 2027
+
+Acme Supplies Ltd will deliver office supplies to Beta Retail Group each month.
+The monthly service fee is $950.00, payable within 30 days.
+Either party may end this agreement with 60 days written notice.
+The agreement renews automatically on January 1, 2027 unless either party gives notice.
+Deliveries are made to 14 Market Street, Springfield.
+Contact for questions: service@acme-supplies.example or call 555-014-2280.
+This agreement is governed by the laws of the State of Illinois.
+Signed: Dana Whitfield for Acme Supplies Ltd, and Priya Nair for Beta Retail Group.

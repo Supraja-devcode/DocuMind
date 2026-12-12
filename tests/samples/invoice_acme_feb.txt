@@ -1,0 +1,14 @@
+Acme Supplies Ltd
+Invoice INV-1043
+Date: February 15, 2026
+Bill to: Beta Retail Group, 14 Market Street, Springfield
+Contact: accounts@beta-retail.example
+
+Monthly office supplies for February 2026.
+The total on invoice INV-1043 is $1,380.00.
+Payment is due within 30 days of the invoice date.
+Please pay by bank transfer to Acme Supplies Ltd.
+Late payment carries a fee of 2% per month.
+Items: printer paper, pens, notebooks, toner cartridges, and desk lamps.
+Delivery was completed on February 12, 2026.
+Thank you for your business.

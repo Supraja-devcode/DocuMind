@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocuMind — your documents, searchable on this computer</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <h1>DocuMind</h1>
+    <p class="muted" style="margin:4px 0 0">Upload documents, search them, ask questions, and compare them — all on this computer. Nothing is sent anywhere.</p>
+  </div>
+</header>
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" aria-selected="true" data-tab="documents">Documents</button>
+  <button role="tab" aria-selected="false" data-tab="search">Search</button>
+  <button role="tab" aria-selected="false" data-tab="ask">Ask a question</button>
+  <button role="tab" aria-selected="false" data-tab="compare">Compare</button>
+  <button role="tab" aria-selected="false" data-tab="reports">Reports &amp; data</button>
+</nav>
+<main>
+  <div id="notice" aria-live="polite"></div>
+
+  <section id="tab-documents" role="tabpanel">
+    <h2>Your documents</h2>
+    <p id="stats" class="muted">Loading…</p>
+    <div class="upload">
+      <p><strong>Add documents.</strong> Text, Markdown, CSV, JSON, Word (.docx) and text-based PDF. Up to 10 MB each.</p>
+      <div class="row">
+        <input type="file" id="fileInput" multiple accept=".txt,.md,.csv,.json,.docx,.pdf">
+        <button id="uploadBtn">Upload</button>
+        <button id="sampleBtn" class="secondary">Load sample documents</button>
+      </div>
+      <p class="small muted" style="margin:12px 0 0">Sample documents are fictional — two invoices, a contract and an expenses list — made for trying DocuMind. They are stored only in your local database and can be deleted below.</p>
+    </div>
+
+    <h3>All documents</h3>
+    <p class="muted small">Select a row to see its details, extracted information and quality checks.</p>
+    <table id="docTable">
+      <thead><tr><th>Document</th><th>Words</th><th>Quality</th><th>Added</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="emptyDocs" class="muted">No documents yet. Upload one above, or load the samples.</p>
+
+    <div id="docDetail" hidden>
+      <h2 id="detailTitle"></h2>
+      <p class="muted small" id="detailMeta"></p>
+      <div id="detailWarnings"></div>
+      <div class="row">
+        <button id="dupBtn" class="secondary">Check for duplicates</button>
+        <button id="deleteDocBtn" class="danger">Delete this document</button>
+      </div>
+      <div id="dupResults"></div>
+
+      <h3>What was found in this document</h3>
+      <div id="fields"></div>
+
+      <h3>Quality checks</h3>
+      <p class="small muted">Score: pass = full marks, warn = half, fail = 0, averaged over all checks. <span id="scoreNote"></span></p>
+      <div id="quality"></div>
+
+      <h3>Original text (Bronze — exactly as uploaded)</h3>
+      <pre id="rawText"></pre>
+      <h3>Cleaned text (Silver — tidied up, ready to search)</h3>
+      <pre id="cleanText"></pre>
+      <p class="small muted">Gold is the record above: cleaned text plus the extracted fields and quality checks, stored in the local database.</p>
+    </div>
+  </section>
+
+  <section id="tab-search" role="tabpanel" hidden>
+    <h2>Search your documents</h2>
+    <p class="muted">Search finds the exact words in your documents. Results show the matching passage, with your words highlighted.</p>
+    <div class="row"><input type="search" id="searchInput" placeholder="Try: invoice total, renewal, Acme" aria-label="Search"><button id="searchBtn">Search</button></div>
+    <div id="searchResults"></div>
+  </section>
+
+  <section id="tab-ask" role="tabpanel" hidden>
+    <h2>Ask a question</h2>
+    <p class="muted">Answers come word-for-word from your documents, with the source shown. If the answer is not in your documents, DocuMind says so instead of guessing.</p>
+    <textarea id="askInput" placeholder="Example: What is the total on invoice INV-1042?"></textarea>
+    <div class="row" style="margin-top:8px"><button id="askBtn">Ask</button></div>
+    <div id="askResults"></div>
+  </section>
+
+  <section id="tab-compare" role="tabpanel" hidden>
+    <h2>Compare two documents</h2>
+    <p class="muted">See what two documents share, what is only in each one, and where their dates and amounts differ.</p>
+    <div class="grid2">
+      <label>First document<br><select id="compareA"></select></label>
+      <label>Second document<br><select id="compareB"></select></label>
+    </div>
+    <div class="row" style="margin-top:16px"><button id="compareBtn">Compare</button></div>
+    <div id="compareResults"></div>
+  </section>
+
+  <section id="tab-reports" role="tabpanel" hidden>
+    <h2>Reports &amp; data</h2>
+    <h3>Download a report</h3>
+    <p class="muted">Exports contain only the information extracted from your documents — dates, amounts, references and quality scores.</p>
+    <div class="row">
+      <button data-export="csv">Download CSV</button>
+      <button data-export="json" class="secondary">Download JSON</button>
+      <button data-export="md" class="secondary">Download Markdown report</button>
+    </div>
+    <h3>Quality summary</h3>
+    <div id="qualitySummary"></div>
+    <h3>Delete your data</h3>
+    <p class="muted">This deletes every document from the local database on this computer. There is no copy anywhere else, and this cannot be undone.</p>
+    <div class="row">
+      <input type="text" id="deleteConfirm" placeholder="Type DELETE to confirm" style="max-width:220px">
+      <button id="deleteAllBtn" class="danger">Delete all my data</button>
+    </div>
+  </section>
+</main>
+<footer>
+  DocuMind 1.0.0 · Runs locally on this computer · No accounts, no API keys, no external services, no Ollama.
+  Your documents are stored in <code>data/documind.db</code> (SQLite) and nowhere else.
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
